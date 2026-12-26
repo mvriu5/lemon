@@ -22,7 +22,9 @@ try {
         try {
             $g.InterpolationMode = 'HighQualityBicubic'
             $g.PixelOffsetMode = 'HighQuality'
-            $g.CompositingMode = 'SourceCopy'
+            # Keep the original lemon artwork intact on a solid white tile.
+            $g.Clear([Drawing.Color]::White)
+            $g.CompositingMode = 'SourceOver'
             $scale = $n / [Math]::Max($sourceImage.Width, $sourceImage.Height)
             $w = $sourceImage.Width * $scale
             $h = $sourceImage.Height * $scale

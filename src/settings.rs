@@ -77,6 +77,19 @@ impl Panel {
     }
 }
 impl Workspace {
+    // The provider's model is the initial choice for new chats. Existing chats
+    // with a selection keep their own model, even after the provider changes.
+    fn remember_model(&mut self, provider: Provider, model: &str) {
+        if !CLI.contains(&provider) {
+            return;
+        }
+        if let Some(profile) = std::iter::once(&mut self.config)
+            .chain(self.prefs.others.iter_mut())
+            .find(|profile| profile.provider == provider)
+        {
+            profile.model = model.to_owned();
+        }
+    }
     fn profile(&self, p: Provider) -> Option<&Config> {
         std::iter::once(&self.config)
             .chain(self.prefs.others.iter())
@@ -106,6 +119,35 @@ impl Workspace {
                 chat.effort = None;
             }
         }
+    }
+}
+#[cfg(test)]
+mod model_preferences {
+    use super::{Config, Provider, Workspace};
+    #[test]
+    fn provider_models_survive_reopen_independently() {
+        let mut data = Workspace::default();
+        data.enable(Config::for_provider(Provider::Codex), true);
+        data.enable(Config::for_provider(Provider::Claude), false);
+        data.chats[0].selection = Some((Provider::Claude, "sonnet".into()));
+        data.remember_model(Provider::Codex, "gpt-test");
+        data.remember_model(Provider::Claude, "opus");
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace.json");
+        crate::recovery::store(&path, &data).unwrap();
+        let (mut opened, _, warning) = crate::recovery::open(&path);
+        assert!(warning.is_none());
+        assert_eq!(opened.config.model, "gpt-test");
+        assert_eq!(opened.profile(Provider::Claude).unwrap().model, "opus");
+        assert_eq!(
+            opened.chats[0].selection,
+            Some((Provider::Claude, "sonnet".into()))
+        );
+        opened.remember_model(Provider::Claude, "");
+        assert!(opened.profile(Provider::Claude).unwrap().model.is_empty());
+        opened.disconnect(Provider::Claude);
+        opened.remember_model(Provider::Claude, "opus");
+        assert!(opened.profile(Provider::Claude).is_none());
     }
 }
 impl Studio {

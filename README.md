@@ -1,114 +1,145 @@
+![Lemon — A native video editor for Windows](docs/images/lemon.svg)
+
 # Lemon
 
-Native Windows-App in Rust mit GPUI. Lemon verwendet Windows Media Foundation und Windows.Media.Editing für die Vorschau und den MP4-Export. Für die Standardfunktionen sind weder ein Webserver noch FFmpeg erforderlich.
+Lemon is a native Windows video editor built with Rust and GPUI. Cut footage on the timeline, edit a transcript, or describe a change in chat. Preview each proposed edit and choose which steps to keep.
 
-## Dein erster Schnitt
+[Build on Windows](#build-on-windows) · [First cut](#make-your-first-cut) · [Models](#choose-a-model) · [Shortcuts](#keyboard-shortcuts) · [Privacy](#what-lemon-shares)
 
-1. Öffne `dist\Lemon.exe`. Über das Ordnersymbol neben **Projects** legst du ein Projekt an. **New chat** erstellt einen weiteren Chat im aktiven Projekt.
-2. Ziehe ein oder mehrere Videos ins Fenster oder nutze **Strg+O**. Die **Library** gehört zum Projekt. Ein Rechtsklick auf das Vorschaubild öffnet die Aktionen für den aktuellen Schnitt und für einen neuen Chat.
-3. Ziehe einen Clip auf die Timeline, um ihn anzuhängen. Ziehe ihn direkt auf die Videovorschau, um ihn ab der aktuellen Position als Bild-in-Bild einzublenden. Auf der zweiten Videospur kannst du den Clip verschieben. Über das Kontextmenü lässt er sich auf die Auswahl kürzen oder aus der Spur entfernen.
-4. Markiere mit der Maus einen Zeitbereich. Per Rechtsklick kannst du nur die Auswahl behalten oder sie herausschneiden. Über die Schere teilst du einen Clip an der Abspielposition. Ziehe die entstandenen Abschnitte aufeinander, um ihre Reihenfolge zu ändern.
-5. **Export** schreibt die Auswahl als MP4. Für den gesamten Schnitt entfernst du die Auswahl mit dem kleinen × bei der Bereichsdauer. Wähle einen neuen Dateinamen, da Lemon vorhandene Dateien bewahrt.
+## Build on Windows
 
-## Kreative Werkzeuge
-
-**Edit timeline** öffnet die große Vorschau mit integrierter Wiedergabeleiste und Inspector. Wähle einen Clip in der Spur. Ziehe seine Kanten zum Kürzen oder verschiebe ihn auf der Hauptspur. Mit Strg oder Umschalt wählst du mehrere Hauptclips aus. **Snap** rastet an Schnittkanten ein. Halte Alt gedrückt, um es kurz auszuschalten. Die Hauptspur bleibt lückenlos. Rückgängig stellt gekürztes Material wieder her.
-
-- Über **Text**, **Shape**, **Image**, **Music** und **Video layer** fügst du Ebenen an der Abspielposition ein. Im Inspector kannst du Zahlen direkt bearbeiten. Enter übernimmt die Eingabe, Esc verwirft sie. Über **On canvas** verschiebst und skalierst du das Objekt im Bild. Beim Ziehen zeigt der Rahmen die neue Position, beim Loslassen aktualisiert sich das Bild.
-- Mit **Zoom at playhead** setzt du Zoomwerte zu verschiedenen Zeitpunkten. Lemon interpoliert dazwischen. Wähle für den Einstieg einer Grafik **fade**, **slide** oder **bounce**. Einblendungen beginnen unsichtbar. Gehe in der Vorschau eine halbe Sekunde weiter, um das Ergebnis zu sehen.
-- Lautstärke, Geschwindigkeit, Fades, Helligkeit, Kontrast, Sättigung, Drehung und Masken sind je nach Ebene verfügbar. Bilder und Musik aus dem Inspector bleiben mit den gewählten Dateien verknüpft.
-- Ein Rechtsklick auf einen Chat bietet **New variation** für einen unabhängigen Schnitt mit gemeinsam genutzten Quelldateien und leerem Chatverlauf. **Next episode** beginnt im selben Projekt mit leerer Timeline, dem bisherigen Look, verfügbaren Stilnamen und einer editierbaren Zieldauer, sofern bekannt.
-
-## Chat und Agenten
-
-Mit **Local tools** kannst du einfache Schnittaufträge auf Deutsch und Englisch offline ausprobieren. Importiere ein Video von mindestens fünf Sekunden und schreibe zum Beispiel
-
-> Behalte die ersten 4 Sekunden, teile bei 2 und setze den Titel „Morgenlicht“.
-
-Öffne **Review** unter der Antwort. Wechsle zwischen **Before** und **After**, spiele die Vorschau ab und schalte einzelne Schritte an oder aus. Die Zeiten beziehen sich jeweils auf den Schnitt nach dem vorangegangenen Schritt. **Apply selected** speichert die bisherige Fassung in der Versionshistorie und übernimmt die angehakten Änderungen. **Cancel** verwirft die Vorschau. Ein Sprung zur Abspielposition wie „Springe zu 00:03“ funktioniert direkt im Chat.
-
-Weitere Beispiele mit Clips aus dem Projekt
-
-- „Welche Szenen hat @1?“ zeigt die verfügbaren Analysedaten.
-- „Nutze @1 und hänge @2 an, entferne Pausen und füge Untertitel hinzu.“ erstellt einen Vorschlag für zwei Clips. Für Pausen und Untertitel benötigt Lemon die lokale Analyse und passende Tonspuren.
-
-Während der Agent antwortet, zeigt Lemon den aktuellen Arbeitsschritt und bei unterstützten Anbietern den eintreffenden Text an. Du kannst die Antwort stoppen oder in anderen Chats weiterarbeiten. Mit **Strg+F** suchst du in älteren Nachrichten. Per Rechtsklick kannst du Nachrichten kopieren oder als Entwurf wiederverwenden.
-
-Unter **Settings → AI** kannst du die lokale Anmeldung von Codex oder Claude Code auswählen. Unter **API & local** stehen Ollama und OpenAI-kompatible Endpunkte zur Verfügung. API-Schlüssel gelten nur für die laufende Sitzung. Die Anzeige unten zeigt verfügbare Kontolimits oder die lokale Nutzung der Sitzung.
-
-Über **Steer** oder Enter während einer laufenden Antwort brichst du die Anfrage ab und startest sie mit deiner Korrektur neu. Das kann beim Anbieter zusätzliche Nutzung verursachen. **Queue** merkt bis zu acht weitere Nachrichten für diesen Chat vor. Die nächste Nachricht startet nach einer erfolgreichen Antwort, auch wenn du den Chat wechselst. Abbruch, Fehler und Beenden der App verwerfen ausstehende Aufträge. **Clear** leert nur die Warteschlange.
-
-Über `@` → **Edit several videos** wählst du für die nächste Nachricht bis zu acht Chats desselben Projekts aus. Alle erhalten denselben Auftrag einschließlich expliziter Referenzen und Stile beim aktuell ausgewählten Anbieter. Jeder Auftrag erhält den Verlauf und Schnitt des jeweiligen Chats. Prüfe und bestätige jeden Vorschlag separat. Jeder Chat erzeugt eine eigene Anfrage.
-
-## Referenzen und Stile
-
-Tippe `@` oder klicke auf das Symbol unter dem Eingabefeld. Wähle **Add reference** für ein JPEG, PNG oder Video und hinterlege eine Anweisung. Das Dropdown zeigt direkt die Videos und Dateien deiner Projektbibliothek. Tippe zum Filtern weiter und wähle einen Eintrag per Klick oder mit den Pfeiltasten und Tab. **Import media** öffnet die Dateiauswahl. Bei Videos kannst du die mittlere Abspielposition anpassen. Eine Referenz dient als Beispiel und wird nicht als Clip eingefügt. **Styles** in der Seitenleiste speichert Anweisungen mit optionalen Beispieldateien. Du kannst einen Stil aus dem aktuellen Schnitt vorschlagen lassen oder über das Lesezeichen an einer Antwort beginnen. Verwende im Entwurf `@` für Projektclips und `#` für bis zu sechs Stile. Ein Klick auf eine Zeitmarke im Entwurf springt zur Stelle oder spielt den Bereich ab.
-
-Ein Beispiel für ein bildfähiges Modell nach dem Speichern von `#produkt` ist „Nutze @1 mit #produkt. Blende von Sekunde 1 bis 3 den Preis 29 € unten links ein und zoome im ersten Clip langsam auf 120 %.“ Mit **Local tools** kannst du lokal „Textebene 1 bis 3 slide „Hallo““ ausprobieren.
-
-Pro Nachricht sind bis zu fünf Referenzen einschließlich der Stildateien möglich. Die Dateien bleiben lokal verknüpft. An das ausgewählte externe Modell gehen die Anweisungen, Referenznamen, Notizen, eine geschätzte Farbpalette und pro Bild eine Vorschau. Für Videos gehen drei Standbilder bei 10 %, der gewählten Stelle und 90 % sowie eine Schätzung der Szenenwechsel aus bis zu 48 Stichproben mit. Kurze Schnitte können fehlen. Für Bildauswertung ist ein bildfähiges Modell erforderlich.
-
-## Projektwissen und Medien
-
-Ein Rechtsklick auf das Projekt öffnet **Project memory**. Dort kannst du Vorgaben für alle Chats hinterlegen, bisherige Schnittentscheidungen ansehen und einzelne Einträge vergessen lassen.
-
-**Was erhält der Agent?** Beim Senden erhält der gewählte Anbieter den jüngsten Chatverlauf und verfügbare Metadaten des aktiven Videos wie Dateiname, Dauer und Abspielposition. Standardmäßig kommen Projektname, Briefing, zuletzt bestätigte Änderungen, Clipnamen, Schnittzeiten und Analysezusammenfassungen hinzu. Schalte **Remember edits and include project context** aus, um den zusätzlichen Projektkontext für externe Anbieter zu deaktivieren. Explizite Verweise wie `@2` geben weiterhin die Informationen zum genannten Clip mit.
-
-Über **+** kannst du für eine einzelne Nachricht drei Standbilder anhängen, bei 10 %, an der Abspielposition und bei 90 % der Videodauer. Dafür braucht der Anbieter ein bildfähiges Modell. Ein Transkript oder eine Notiz kannst du zuerst in den Entwurf einfügen und vor dem Senden bearbeiten.
-
-Die lokale Analyse sucht nach Szenenwechseln, gesprochenen Abschnitten und Pausen. Sie schlägt anhand von Bildwechseln und Ton mögliche Highlights vor. Die Ergebnisse sind Schätzungen. Mit **Strg+L → Search library** findest du Videos anhand von Dateinamen, automatisch vergebenen Tags wie „Hochformat“ und bereits erkannten Wörtern. Tippe im Chat `@`, um einen Clip aus dem aktuellen Projekt einzufügen. Ein Rechtsklick auf den Clip öffnet **Analysis & proxy** mit Details und Zeitangaben.
-
-**Activity** zeigt laufende Agenten, Analysen, Vorschaukopien und MP4-Exporte. Du kannst Aufgaben abbrechen und zu laufenden Chats springen. Mehrere Exporte können mit unterschiedlichen Dateinamen parallel laufen. Jeder verwendet den Schnitt zum Zeitpunkt des Exportstarts. Beim eingebauten Demo-Clip „Afterglow“ greift ein Abbruch erst nach dem Erzeugen des temporären Quellvideos. Lass Lemon für laufende Exporte geöffnet.
-
-## Text, Stil und Versionen
-
-- Über **Captions** kannst du Untertitel lokal erstellen, SRT oder WebVTT importieren und SRT ausgeben. Ziehe Blöcke in der Untertitelspur, um das Timing anzupassen. Doppelklick öffnet den Text. Leere den Text und speichere, um einen Untertitel zu entfernen.
-- **Captions → Edit video by transcript** schneidet Bild und Ton. Übernimm das erkannte Transkript oder importiere Untertitel. Markiere ganze Zeilen oder klicke einen Satz an und lösche einzelne Wörter. Prüfe den Schnitt vor der Übernahme in der Vorschau. Bei Satzzeitstempeln schätzt Lemon die Wortgrenzen durch gleichmäßige Aufteilung. Korrigiere reine Schreibfehler im normalen Untertiteleditor.
-- Die lokale Erkennung verwendet die installierte Windows-Sprache. Alternativ unterstützt Lemon whisper.cpp über die Umgebungsvariablen `LEMON_WHISPER_CLI` und `LEMON_WHISPER_MODEL`. Beide erwarten absolute Dateipfade.
-- **… → Style & transitions** bietet drei Schriften, vier Farbvarianten und Übergänge an Clipgrenzen. Speichere Kombinationen als Stil für andere Projekte. **Opening title** fügt einen animierten Einstieg hinzu.
-- **Timeline notes** enthält zeitgebundene Notizen. Klicke auf eine Zeit, um dorthin zu springen, oder auf den Text, um ihn in den Chatentwurf zu übernehmen. Rechtsklick öffnet weitere Optionen.
-- **Version history** speichert benannte Schnittstände im jeweiligen Chat. Rückgängig und Wiederholen gelten für die laufende Sitzung.
-
-## Tastatur und Fenster
-
-| Aktion | Taste |
-| --- | --- |
-| Neuer Chat | Strg+N |
-| Videos importieren | Strg+O |
-| Bibliothek ein- oder ausblenden | Strg+L |
-| Im Chat suchen | Strg+F |
-| Schnitt rückgängig machen oder wiederholen | Strg+Z oder Strg+Y außerhalb der Texteingabe |
-| Wiedergabe starten oder pausieren | Leertaste außerhalb der Texteingabe |
-| MP4 exportieren | Strg+E |
-| Inspector öffnen oder schließen | Strg+Umschalt+E |
-| Im Inspector teilen oder alle Hauptclips auswählen | Strg+B oder Strg+A |
-| Im Inspector 1/30 Sekunde vor oder zurück | Pfeil rechts oder links, mit Umschalt eine Sekunde |
-| Einstellungen | Strg+, |
-| Dialog schließen | Esc |
-
-Ziehe die beiden Trennlinien, um die Spaltenbreiten zu ändern. Ein Doppelklick setzt die jeweilige Breite zurück. Unter **Settings → Appearance** kannst du die Oberflächenanimationen reduzieren.
-
-## Daten und Grenzen
-
-Lemon speichert Projekte, Chats, Schnittstände und Einstellungen unter `%LOCALAPPDATA%\Lemon\workspace.json`. Alle zwei Sekunden prüft die App Entwürfe, Abspielposition und laufende Antworten auf Änderungen. Ist die Hauptdatei beschädigt, bewahrt Lemon sie separat auf und versucht beim Start, `workspace.previous.json` zu laden. Unterbrochene Anfragen werden gekennzeichnet. Ein erneuter Versand erfordert deine Aktion.
-
-Neue Importkopien liegen unter `%LOCALAPPDATA%\Lemon\media`. Frühere verknüpfte Dateien bleiben an ihrem bisherigen Ort. Löschaktionen entfernen nach Bestätigung die Einträge aus Lemon. Originale, lokale Videokopien und zwischengespeicherte Analysen inklusive Transkripten bleiben auf dem Datenträger. Sichere für ein Backup den gesamten Lemon-Ordner und gegebenenfalls noch verknüpfte Quelldateien.
-
-Die Vorschau verwendet nach Möglichkeit die GPU über Direct3D 11 und wechselt bei Bedarf auf Softwaredekodierung. Bei Videos mit einer Kantenlänge über 1440 Pixeln erstellt Lemon beim Öffnen eine kleinere Vorschaukopie. Analyseergebnisse und Vorschaukopien liegen in `%LOCALAPPDATA%\Lemon\cache`. Für unveränderte Importkopien kann Lemon vorhandene Analysen auf NTFS direkt laden. Bei extern verknüpften Dateien prüft die App den Dateiinhalt. Der Export greift immer auf die Quelldateien zu.
-
-Bei aktiviertem Projektkontext erhält der Agent auch die Namen der Projektdateien und eine begrenzte Zusammenfassung der manuellen Änderungen. Rückgängig gemachte Anpassungen fallen beim Vergleich der Schnittstände heraus. Explizit angehängte Referenzen und genannte Stile werden unabhängig von dieser Einstellung übermittelt.
-
-Unter **Settings → Storage** siehst du die Größen von Importen, Vorschaukopien und Analysen inklusive Transkripten. **Clear cache** entfernt nach Bestätigung erkannte Cachedateien. Projektkopien und Originale bleiben erhalten. Die Dateigrößen können durch gemeinsam genutzte Daten höher sein als der tatsächliche Platzverbrauch.
-
-Bild-in-Bild startet stumm oben rechts. Größe, Position und Ton lassen sich im Inspector anpassen. Der Export orientiert sich am ersten Clip. Komplexe Effekte werden auf der CPU berechnet, die Audiomischung benötigt temporären Speicherplatz. Bei geänderter Geschwindigkeit kann sich die Tonhöhe ändern. Vor Abschluss prüft Lemon die Auflösung, die Abweichung der Dauer (maximal 0,5 Sekunden), die Dekodierbarkeit eines Bildes und die erwartete Tonspur. Bei Änderungen während des Exports weist Lemon auf den früheren Schnittstand hin.
-
-## Aus dem Quellcode
-
-Mit Rust für Windows/MSVC, Visual Studio C++ Build Tools und Windows SDK im Projektverzeichnis ausführen.
+Install the Rust MSVC toolchain, Visual Studio C++ Build Tools, and the Windows SDK. From the repository root, run these commands in PowerShell.
 
 ```powershell
 cargo build --release --locked
-cargo test --locked
+.\target\release\lemon.exe
 ```
 
-Das reguläre Build-Ergebnis liegt unter `target\release\lemon.exe`. Mit `--target-dir target/optimized` liegt es unter `target\optimized\release\lemon.exe`. Die optionalen Integrationstests verwenden `LEMON_TEST_VIDEO` für ein bewegtes MP4 mit Tonspur von mindestens drei Sekunden und `LEMON_TEST_WAV` für eine lokale Sprachaufnahme. Die CLI-Tests erfordern lokal angemeldete Anbieter. In Debug-Builds erlaubt `LEMON_TEST_WORKSPACE` eine separate JSON-Datei für Oberflächentests.
+If you already have a packaged copy, open `dist\Lemon.exe`. Standard playback and MP4 export use Windows Media Foundation and Windows.Media.Editing. They work without FFmpeg or a local web server.
+
+## Make your first cut
+
+1. Click the folder beside **Projects** to create a project. Each project has a shared **Library**. Each chat has its own cut.
+2. Drop videos into the window or press **Ctrl+O**. Drag another clip onto the timeline to append it, or onto the preview to add a picture-in-picture layer at the playhead.
+3. Drag across the timeline, then right-click the selection to keep or remove it. Use the scissors to split a clip at the playhead. Drag the pieces to reorder them.
+4. Click **Export** to save the selected range as an MP4. Clear the selection with the **×** beside its duration to export the whole cut. Choose a new filename to keep existing exports intact.
+
+### Try a local edit
+
+Select **Local tools**, import a video at least five seconds long, and enter this request.
+
+> Keep the first 4 seconds, split at 2 seconds, and set the title to “Morning Light”.
+
+Open **Review** under the reply. Switch between **Before** and **After**, play the preview, and turn individual steps on or off. Each step uses the timeline left by the previous step. **Apply selected** saves the previous cut in version history. **Cancel** discards the preview.
+
+Local tools understand simple English and German requests. Try `Seek to 0:03`, `Animated text 1 to 3 slide "Hello"`, or `Use @1 and append @2`. Removing pauses and generating captions require local analysis and usable audio.
+
+## Choose a model
+
+| Provider | Setup |
+| --- | --- |
+| Local tools | Works offline without an account. |
+| Codex or Claude Code | Sign in with the installed CLI, then open **Settings → AI** and choose **Check and enable**. |
+| Ollama or an OpenAI-compatible endpoint | Open **Settings → API & local** and enter the endpoint and model. API keys stay in memory for the current session. |
+
+Lemon remembers the selected model separately for Codex and Claude Code across restarts. New chats use the default provider and its saved model. Chats with an explicit selection keep their own choice. Use **Make default** to change the provider for new chats.
+
+The picker reads model names and supported reasoning levels from the local CLI. Claude aliases show the version reported by Claude Code. If the list looks outdated, refresh usage in the provider settings. Available models depend on your CLI and account.
+
+### Work across chats
+
+- **Steer** or **Enter** during a response stops the request and retries it with your correction. This can incur additional provider usage.
+- **Queue** holds up to eight follow-ups per chat. Each starts after the previous reply succeeds, even if you switch chats. **Clear** empties the queue. Stopping the response, an error, or quitting Lemon discards pending requests.
+- **@ → Edit several videos** sends the next prompt, references, and selected styles to up to eight chats in one project. Each chat makes a separate request to the selected provider with its own history and timeline. Review each proposal independently.
+- Right-click a chat and choose **New variation** to copy the cut into a fresh conversation using the same source files. **Next episode** starts an empty timeline with the previous look, style names, and an editable target duration when known.
+- **Activity** lists running requests, analysis, proxy generation, and exports. You can cancel jobs or jump to a running chat. Right-click a message to copy or reuse it.
+
+## Find footage and reuse a style
+
+Type **@** or click it under the prompt to see project videos and files. Keep typing to filter the list. Click a result or use the arrow keys and Tab. **Import media** opens the file picker. Library search also matches tags and recognized speech. Right-click a clip and choose **Analysis & proxy** for scene changes, speech, pauses, and suggested highlights. These are estimates.
+
+Use **@ → Add reference** to attach a JPEG, PNG, or video as a visual example. Click its card to explain what to borrow or set the middle sample time. References stay linked to their source files and are excluded from the timeline.
+
+Open **Styles** in the sidebar to save instructions and examples. Start from the current cut, bookmark a reply, or write your own instructions. Type **#** to combine up to six styles in a prompt. With a vision-capable model and a saved style called `#product`, try this request.
+
+> Use @1 with #product. Show “€29” in the lower left from 1 to 3 seconds. Slowly zoom the first clip to 120%.
+
+## Edit the timeline
+
+Open **Edit timeline** to work with the larger preview and Inspector.
+
+- **Trim and rearrange.** Drag clip edges to shorten a clip. Ctrl-click or Shift-click to select several main-track clips. The main track stays contiguous. Hold Alt to temporarily bypass snapping.
+- **Add layers.** Use **Text**, **Shape**, **Image**, **Music**, or **Video layer** at the playhead. Picture-in-picture starts muted in the upper right. Images and music added in the Inspector stay linked to their original files.
+- **Position and animate.** Use **On canvas** to move or resize a layer. The outline follows your pointer and the preview updates on release. Enter a precise value and press Enter to apply it or Esc to cancel. Set **Zoom at playhead** at several times to interpolate between zoom levels. Graphics support fade, slide, and bounce entrances.
+- **Adjust the look and sound.** Depending on the layer, adjust speed, volume, fades, rotation, masks, brightness, contrast, and saturation. **Style & transitions** saves font, color, and transition presets across projects. **Opening title** adds an animated introduction.
+
+### Captions, transcripts, and notes
+
+**Captions** generates subtitles locally, imports SRT or WebVTT, and exports SRT. Drag a caption to change its timing. Double-click to fix spelling or clear the text and save to remove it.
+
+**Captions → Edit video by transcript** removes the corresponding video and audio. Select whole lines or click a sentence to delete individual words. When only sentence timestamps exist, Lemon estimates word boundaries by splitting the duration evenly. Preview the result before applying.
+
+Speech recognition uses the installed Windows language. To use whisper.cpp, set `LEMON_WHISPER_CLI` and `LEMON_WHISPER_MODEL` to absolute paths.
+
+**Timeline notes** attaches comments to moments or ranges. Click a timestamp to jump there or click the note to insert it into a draft. **Version history** stores named snapshots per chat. Undo and redo last for the current session.
+
+## Keyboard shortcuts
+
+| Action | Shortcut |
+| --- | --- |
+| New chat | Ctrl+N |
+| Import videos | Ctrl+O |
+| Toggle Library | Ctrl+L |
+| Search chat | Ctrl+F |
+| Undo / redo outside text fields | Ctrl+Z / Ctrl+Y |
+| Play or pause outside text fields | Space |
+| Export MP4 | Ctrl+E |
+| Toggle Inspector | Ctrl+Shift+E |
+| Split / select all main clips in the Inspector | Ctrl+B / Ctrl+A |
+| Step 1/30 second in the Inspector | Left / Right |
+| Step one second in the Inspector | Shift+Left / Shift+Right |
+| Settings | Ctrl+, |
+| Dismiss a dialog | Esc |
+
+Drag a divider to resize the panes. Double-click it to reset the width. **Settings → Appearance** includes a reduced-motion option.
+
+## What Lemon shares
+
+The selected provider receives recent messages and active clip details such as filename, duration, and playhead position. Right-click a project and open **Project memory** to edit the brief or forget decisions.
+
+**Remember edits and include project context** adds the project name, brief, accepted edits, library filenames, source ranges, analysis summaries, and a summary of manual changes. Turn it off to omit this extra context for external providers. Explicit clip mentions, references, and styles still travel with the request.
+
+A prompt can include up to five references, including style assets. A vision model receives reference names, notes, approximate palettes, one preview per image, and three stills per video at 10%, the chosen time, and 90%. Lemon estimates shot changes from up to 48 visual samples. Short cuts can be missed. Reference audio is excluded. Right-click the prompt to attach three stills from the current cut or insert a transcript or note for review before sending.
+
+## Local files and recovery
+
+Lemon keeps its data under `%LOCALAPPDATA%\Lemon`.
+
+| Location | Contents |
+| --- | --- |
+| `workspace.json` | Projects, chats, edit history, model choices, and settings |
+| `workspace.previous.json` | Previous workspace snapshot used for recovery |
+| `media\` | Project copies of imported files |
+| `cache\` | Analysis, transcripts, and preview proxies |
+
+Lemon checks drafts, playback positions, and running replies every two seconds. If the workspace is damaged, it preserves that file and tries the previous snapshot. Interrupted requests require manual resubmission.
+
+Removing library entries leaves originals, import copies, and cached analyses on disk. **Settings → Storage** shows logical sizes and lets you clear recognized cache files after confirmation. Shared files may count twice. Back up the whole Lemon folder along with any linked media.
+
+## Playback and export
+
+Lemon uses Direct3D 11 when available and falls back to software decoding. Opening a video with an edge longer than 1440 pixels can generate a smaller preview proxy. Exports use the original sources and follow the first clip's dimensions and frame rate where supported by installed Windows codecs.
+
+Complex effects run on the CPU. Mixing audio uses temporary disk space, and speed changes can alter pitch. You can run several exports with distinct filenames. Keep Lemon open until they finish. Each export uses the cut captured at the start and flags subsequent changes. Lemon verifies dimensions, duration within half a second, frame decoding, and the expected audio track. Cancelling the Afterglow demo export takes effect after its temporary source video is ready.
+
+## Development
+
+```powershell
+cargo fmt --check
+cargo test --locked
+cargo build --release --locked --target-dir target/optimized
+```
+
+The last command writes `target\optimized\release\lemon.exe`. To rebuild the Windows icon from the original artwork, run `.\tools\icon.ps1` before building.
+
+Optional media tests use `LEMON_TEST_VIDEO` for a moving MP4 with audio at least three seconds long and `LEMON_TEST_WAV` for a local speech recording. Live CLI tests require signed-in providers. Debug builds accept `LEMON_TEST_WORKSPACE` for an isolated workspace JSON file.

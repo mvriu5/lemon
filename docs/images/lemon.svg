@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="332" viewBox="0 0 1200 332" role="img" aria-labelledby="title desc">
+  <title id="title">Lemon — A native video editor for Windows</title>
+  <desc id="desc">A bold Lemon wordmark next to a tilted timeline with a lemon slice rising over a colorful coastal sunset.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="4" y="4" width="1184" height="316" rx="30"/></clipPath>
+    <clipPath id="screen"><rect width="376" height="132" rx="9"/></clipPath>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.3" fill="#171729"/></pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#544197" stroke-width="2"/></pattern>
+    <linearGradient id="paper"><stop stop-color="#ffe55f" stop-opacity="0"/><stop offset=".78" stop-color="#ffe55f"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff796d"/><stop offset="1" stop-color="#ffe788"/></linearGradient>
+    <path id="star" d="M0-24Q3-3 21 0Q3 3 0 24Q-3 3-21 0Q-3-3 0-24Z"/>
+    <path id="wedge" d="M-11-38Q0-42 11-38Q14-37 12-33L2-8Q0-5-2-8L-12-33Q-14-37-11-38Z" fill="#ffbd28"/>
+    <g id="slice">
+      <circle r="49" fill="#ffe43e" stroke="#19182b" stroke-width="4"/>
+      <circle r="44" fill="#fff9d7"/>
+      <use xlink:href="#wedge"/><use xlink:href="#wedge" transform="rotate(45)"/>
+      <use xlink:href="#wedge" transform="rotate(90)"/><use xlink:href="#wedge" transform="rotate(135)"/>
+      <use xlink:href="#wedge" transform="rotate(180)"/><use xlink:href="#wedge" transform="rotate(225)"/>
+      <use xlink:href="#wedge" transform="rotate(270)"/><use xlink:href="#wedge" transform="rotate(315)"/>
+    </g>
+    <pattern id="wave" width="72" height="24" patternUnits="userSpaceOnUse">
+      <path d="M3 10v4m6-8v12m6-15v18m6-12v6m6-8v10m6-7v4m6-6v8m6-11v14m6-16v18m6-17v16m6-12v8m6-6v4" stroke="#194c4b" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+    <text id="word" x="46" y="219" font-family="Arial Black,DejaVu Sans,sans-serif" font-weight="900" font-size="152" letter-spacing="-9">Lemon</text>
+  </defs>
+  <rect x="10" y="11" width="1188" height="320" rx="33" fill="#19182b"/>
+  <g clip-path="url(#frame)" fill="#19182b" font-family="Segoe UI,Arial,sans-serif">
+    <rect width="1200" height="332" fill="#ffe55f"/>
+    <rect width="710" height="332" fill="url(#dots)" opacity=".2"/>
+    <rect width="710" height="332" fill="url(#paper)"/>
+    <path d="M698 0H1200V332H553Z" fill="#a992ff"/>
+    <path d="M698 0H1200V332H553Z" fill="url(#grid)" opacity=".42"/>
+    <path d="M678 0 533 332" stroke="#fffdf1" stroke-width="7"/>
+    <path d="M698 0 553 332" stroke="#19182b" stroke-width="9"/>
+    <g transform="translate(55 36)">
+      <rect width="294" height="46" rx="23"/>
+      <path d="M23 12v22l18-11Z" fill="#ffe55f"/>
+      <text x="55" y="31" font-size="21" font-weight="800" letter-spacing="2" fill="#fffdf1">WINDOWS / RUST</text>
+    </g>
+    <g stroke-linejoin="round">
+      <use xlink:href="#word" x="5" y="8" stroke="#19182b" stroke-width="11"/>
+      <use xlink:href="#word" fill="#fffdf1" stroke="#19182b" stroke-width="7"/>
+      <use xlink:href="#word" fill="#fffdf1"/>
+    </g>
+    <text x="57" y="278" font-size="31" font-weight="700" letter-spacing="-.7">A native video editor for Windows</text>
+    <use xlink:href="#star" transform="translate(567 83)" fill="#fffdf1"/>
+    <use xlink:href="#star" transform="translate(618 273) scale(.72)" fill="#fffdf1"/>
+    <use xlink:href="#star" transform="translate(1142 74)" fill="#fffdf1"/>
+    <use xlink:href="#star" transform="translate(1138 247) scale(.54)" fill="#ffe55f"/>
+    <g transform="translate(680 59) rotate(-5 200 112)">
+      <rect x="8" y="10" width="406" height="230" rx="21"/>
+      <rect width="406" height="230" rx="21" fill="#fffdf1" stroke="#19182b" stroke-width="7"/>
+      <g transform="translate(15 13)">
+        <g clip-path="url(#screen)">
+          <rect width="376" height="132" fill="url(#sky)"/>
+          <use xlink:href="#slice" transform="translate(211 69) rotate(15) scale(1.13)"/>
+          <path d="M0 43 36 31 92 69 129 59 175 98H0M376 32 341 43 311 69 295 66 249 95H376" fill="#8b64be"/>
+          <path d="M0 51 52 63 73 82 91 77 157 103H0M376 48 337 60 319 80 286 86 244 105H376" fill="#43336a"/>
+          <path fill="#51dcc5" d="M0 95H376V132H0Z"/>
+          <path fill="#fff6bb" d="M146 95H277L203 103H255L182 111H233L155 124 197 114H153L217 105H168L201 99Z"/>
+          <path d="M0 87 41 92 86 108 111 108 149 132H0M376 82 339 92 307 111 285 111 258 132H376"/>
+          <path d="M41 108Q54 63 87 39" fill="none" stroke="#19182b" stroke-width="7"/>
+          <path d="M84 42Q52 39 42 62Q45 33 77 35Q46 23 33 38Q46 9 81 31Q70 6 56 4Q81 1 88 32Q113 1 135 15Q111 16 94 36Q125 23 139 54Q118 39 98 43Q120 56 110 77Q108 56 84 42Z"/>
+          <path d="M13 12h22M13 12v15m350-15h-22m22 0v15M13 120h22M13 120v-15m350 15h-22m22 0v-15" stroke="#fffdf1" stroke-width="3" fill="none"/>
+        </g>
+        <rect width="376" height="132" rx="9" fill="none" stroke="#19182b" stroke-width="4"/>
+        <g transform="translate(0 145)" stroke="#19182b" stroke-width="3">
+          <rect width="98" height="25" rx="5" fill="#b49dff"/>
+          <rect x="104" width="166" height="25" rx="5" fill="#ffe55f"/>
+          <rect x="276" width="100" height="25" rx="5" fill="#ff897d"/>
+          <rect y="31" width="376" height="24" rx="5" fill="#70edc9"/>
+          <rect y="31" width="376" height="24" rx="5" fill="url(#wave)"/>
+          <path d="M9 7v11m80-11v11m24-11v11m148-11v11m24-11v11m82-11v11" stroke-linecap="round"/>
+          <path d="M218-9h18v10l-9 8-9-8Z" fill="#19182b"/>
+          <path d="M227 4v57" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <rect x="4" y="4" width="1184" height="316" rx="30" fill="none" stroke="#19182b" stroke-width="8"/>
+</svg>

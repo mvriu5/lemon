@@ -1,5 +1,4 @@
 use super::*;
-use picker::model_name;
 const TABS: [(Tab, &str, &str); 5] = [
     (Tab::Appearance, "Appearance", "palette"),
     (Tab::Playback, "Playback", "monitor-play"),
@@ -197,7 +196,7 @@ impl Studio {
                                 .flex_1()
                                 .min_w_0()
                                 .truncate()
-                                .child(model_name(p, &model)),
+                                .child(self.model_name(p, &model)),
                         )
                         .child(icon(
                             if self.panel.options {

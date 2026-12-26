@@ -21,6 +21,7 @@ pub type Usage = [Option<WindowUsage>; 2];
 #[derive(Debug, Clone)]
 pub struct ModelInfo {
     pub id: String,
+    pub display_name: Option<String>,
     pub is_default: bool,
     pub levels: Option<Vec<String>>,
 }
@@ -108,6 +109,14 @@ fn model_ids(provider: Provider, reply: &Value) -> Vec<ModelInfo> {
         };
         ids.push(ModelInfo {
             id: id.to_owned(),
+            display_name: item["displayName"]
+                .as_str()
+                .or_else(|| item["display_name"].as_str())
+                .map(str::trim)
+                .filter(|name| {
+                    !name.is_empty() && *name != id && !name.chars().any(char::is_control)
+                })
+                .map(str::to_owned),
             is_default: item["isDefault"] == true || item["is_default"] == true,
             levels,
         });
@@ -273,6 +282,21 @@ mod tests {
         );
         let reply = json!({"response":{"response":{"models":[{"value":"default"},{"value":"sonnet","displayName":"Sonnet"}]}}});
         assert_eq!(model_ids(Provider::Claude, &reply)[0].id, "sonnet");
+    }
+    #[test]
+    fn claude_aliases_keep_live_version_labels_and_invocation_ids() {
+        let reply = json!({"response":{"response":{"models":[
+            {"value":"default","displayName":"Default (recommended)"},
+            {"value":"opus","displayName":"Opus 5.6"},
+            {"value":"sonnet","displayName":"Sonnet 5.6"},
+            {"value":"claude-opus-5-5","displayName":"Opus 5.5"}
+        ]}}});
+        let list = model_ids(Provider::Claude, &reply);
+        assert_eq!(list.len(), 3);
+        assert_eq!(list[0].id, "opus");
+        assert_eq!(list[0].display_name.as_deref(), Some("Opus 5.6"));
+        assert_eq!(list[1].display_name.as_deref(), Some("Sonnet 5.6"));
+        assert_eq!(list[2].id, "claude-opus-5-5");
     }
     #[test]
     fn slider_uses_advertised_levels() {

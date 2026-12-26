@@ -1,5 +1,5 @@
 use super::*;
-pub(super) fn model_name(p: Provider, model: &str) -> String {
+fn fallback_name(p: Provider, model: &str) -> String {
     if model.is_empty() {
         return format!("{} default", provider(p));
     }
@@ -24,6 +24,14 @@ pub(super) fn model_name(p: Provider, model: &str) -> String {
 }
 
 impl Studio {
+    pub(super) fn model_name(&self, p: Provider, model: &str) -> String {
+        self.account(p)
+            .models
+            .iter()
+            .find(|m| m.id == model)
+            .and_then(|m| m.display_name.clone())
+            .unwrap_or_else(|| fallback_name(p, model))
+    }
     pub(super) fn effort_levels(&self, c: &Config) -> Vec<&str> {
         let options = &self.account(c.provider).models;
         let selected = options.iter().find(|m| {
@@ -201,6 +209,7 @@ impl Studio {
             if current.provider != p || current.model != model {
                 self.current().effort = None;
             }
+            self.data.remember_model(p, &model);
             self.current().selection = Some((p, model));
             if p == Provider::Offline {
                 self.panel.picker = None;
@@ -214,7 +223,7 @@ impl Studio {
         let label = if c.model.is_empty() {
             provider(p).to_owned()
         } else {
-            model_name(p, &c.model)
+            self.model_name(p, &c.model)
         };
         button("agent-picker")
             .min_w_0()
@@ -262,7 +271,7 @@ impl Studio {
         } else if active.provider == p {
             Some(active.model)
         } else {
-            None
+            self.data.profile(p).map(|c| c.model.clone())
         };
         let mut names = vec![String::new()];
         for id in self
@@ -294,14 +303,26 @@ impl Studio {
                             .flex_1()
                             .min_w_0()
                             .truncate()
-                            .child(model_name(p, &model)),
+                            .child(self.model_name(p, &model)),
                     )
                     .when(chosen, |v| v.child(icon("check", 15., self.accent().ink)))
                     .on_click(cx.listener(move |s, _, _, cx| {
                         if settings {
+                            if s.checking {
+                                return;
+                            }
                             s.panel.options = false;
                             s.panel.status = None;
                             s.fields[1].update(cx, |f, cx| f.set_value(model.clone(), cx));
+                            if s.enabled(p) {
+                                if s.active_config().provider == p {
+                                    s.choose(p, model.clone(), cx);
+                                } else {
+                                    s.data.remember_model(p, &model);
+                                    s.save();
+                                }
+                                s.panel.status = Some(Ok("Model saved".into()));
+                            }
                             cx.notify()
                         } else {
                             s.choose(p, model.clone(), cx)
