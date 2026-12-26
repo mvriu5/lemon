@@ -1,0 +1,2 @@
+// GPUI's Windows backend loads IMAGE_ICON with resource ID 1.
+1 ICON "lemon.ico"
